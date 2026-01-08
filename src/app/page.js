@@ -1,65 +1,92 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
+
+const items = [
+  {
+    question: "Do I have to allow the use of cookies?",
+    answer:
+      "Unicorn vinyl poutine brooklyn, next level direct trade iceland. Shaman copper mug church-key coloring book, whatever poutine normcore fixie cred kickstarter post-ironic street art.",
+  },
+  {
+    question: "How do I change my page password?",
+    answer:
+      "Coloring book forage photo booth gentrify lumbersexual. Migas chillwave poutine synth shoreditch, enamel pin thundercats fashion axe roof party polaroid chartreuse.",
+  },
+  {
+    question: "What is BankID?",
+    answer:
+      "Enamel pin fam sustainable woke whatever venmo. Authentic asymmetrical put a bird on it, lumbersexual activated charcoal kinfolk banjo cred pickled sartorial.",
+  },
+  {
+    question: "Whose birth number can I use?",
+    answer:
+      "Enamel pin fam sustainable woke whatever venmo. Authentic asymmetrical put a bird on it, lumbersexual activated charcoal kinfolk banjo cred pickled sartorial.",
+  },
+  {
+    question: "When do I recieve a password ordered by letter?",
+    answer:
+      "Locavore franzen fashion axe live-edge neutra irony synth af tilde shabby chic man braid chillwave waistcoat copper mug messenger bag. Banjo snackwave blog, microdosing thundercats migas vaporware viral lo-fi seitan",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-[#D8FBFF] py-20 px-10">
+      <Comp />
     </div>
   );
 }
+
+const Comp = () => {
+  const [open, setOpen] = useState(null);
+
+  return (
+    <div className="mx-auto max-w-4xl">
+      {/* main white container */}
+      <div className="rounded-md bg-white shadow-sm">
+        <h1 className="py-10 text-center text-6xl font-light tracking-wide text-slate-700">
+          Questions
+        </h1>
+
+        {/* inner padding for cards */}
+        <div className="px-10 pb-12">
+          <ul className="space-y-7">
+            {items.map((item, index) => {
+              const isOpen = open === index;
+
+              return (
+                <li
+                  key={index}
+                  className="rounded-md border border-slate-200 bg-white shadow-sm"
+                >
+                  <div className="flex items-start justify-between gap-6 px-8 py-6">
+                    <h2 className="pt-1 text-lg font-semibold tracking-wide text-slate-800">
+                      {item.question}
+                    </h2>
+
+                    {/* only +/- button */}
+                    <button
+                      onClick={() => setOpen(isOpen ? null : index)}
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-700 text-white"
+                      aria-label="Toggle answer"
+                    >
+                      {isOpen ? "−" : "+"}
+                    </button>
+                  </div>
+
+                  {isOpen && (
+                    <div className="px-8 pb-7">
+                      <p className="leading-7 text-slate-500">{item.answer}</p>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
